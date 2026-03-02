@@ -1,0 +1,220 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Users {
+  username      String          @id @unique
+  nama          String
+  email         String          @unique
+  nip           String          @unique
+  pangkat       String
+  jabatan       String
+  unitKerja     String
+  password      String
+  isVerified    Boolean         @default(false)
+  role          Role            @default(USER)
+  totpSecret    String?
+  totpEnabled   Boolean         @default(false)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  refreshTokens RefreshTokens[]
+
+  @@map("users")
+}
+
+model RefreshTokens {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  username  String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      Users    @relation(fields: [username], references: [username], onDelete: Cascade)
+
+  @@index([username], map: "refresh_tokens_username_fkey")
+  @@map("refresh_tokens")
+}
+
+model UangHarian {
+  id            Int             @id @default(autoincrement())
+  provinsi      String          @unique
+  dalamKota     Int
+  luarKota      Int
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  suratPerintah SuratPerintah[]
+
+  @@map("uang_harian")
+}
+
+model NomorMAK {
+  id         Int      @id @default(autoincrement())
+  nomor      String   @unique
+  kegiatan   String
+  keterangan String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("nomor_mak")
+}
+
+model SuratPerintah {
+  id                     Int          @id @default(autoincrement())
+  nomorSP                String       @unique
+  tanggalSP              DateTime
+  namaKegiatan           String
+  pakaiMAK               Boolean      @default(false)
+  nomorMAK               String?
+  pakaiUndangan          Boolean      @default(false)
+  nomorUndangan          String?
+  tanggalUndangan        DateTime?
+  perihalUndangan        String?
+  pengundang             String?
+  instansiPengundang     String?
+  tanggalKegiatanMulai   DateTime
+  tanggalKegiatanSelesai DateTime
+  kotaKegiatan           String
+  provinsiKegiatan       String
+  createdAt              DateTime     @default(now())
+  updatedAt              DateTime     @updatedAt
+  daftarBayar            DaftarBayar?
+  peserta                PesertaSP[]
+  uangHarian             UangHarian   @relation(fields: [provinsiKegiatan], references: [provinsi])
+
+  @@index([provinsiKegiatan], map: "surat_perintah_provinsiKegiatan_fkey")
+  @@map("surat_perintah")
+}
+
+model PesertaSP {
+  id              Int           @id @default(autoincrement())
+  suratPerintahId Int
+  nama            String
+  nip             String
+  pangkat         String
+  jabatan         String
+  unitKerja       String
+  createdAt       DateTime      @default(now())
+  suratPerintah   SuratPerintah @relation(fields: [suratPerintahId], references: [id], onDelete: Cascade)
+
+  @@index([suratPerintahId], map: "peserta_sp_suratPerintahId_fkey")
+  @@map("peserta_sp")
+}
+
+model DaftarBayar {
+  id                 Int                  @id @default(autoincrement())
+  namaKegiatan       String
+  tanggalPelaksanaan DateTime
+  tempatPelaksanaan  String
+  namaPPK            String
+  nipPPK             String
+  namaBendahara      String
+  nipBendahara       String
+  namaPembuat        String
+  nipPembuat         String
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  tanggalDaftarBayar DateTime
+  statusJaldis       StatusJaldis
+  suratPerintahId    Int                  @unique
+  suratPerintah      SuratPerintah        @relation(fields: [suratPerintahId], references: [id])
+  peserta            PesertaDaftarBayar[]
+
+  @@map("daftar_bayar")
+}
+
+model PesertaDaftarBayar {
+  id                Int         @id @default(autoincrement())
+  daftarBayarId     Int
+  nama              String
+  nip               String
+  pangkat           String
+  jabatan           String
+  unitKerja         String
+  jumlahHari        Int
+  transportPerHari  Int
+  transportDiterima Int
+  daftarBayar       DaftarBayar @relation(fields: [daftarBayarId], references: [id], onDelete: Cascade)
+
+  @@index([daftarBayarId], map: "peserta_daftar_bayar_daftarBayarId_fkey")
+  @@map("peserta_daftar_bayar")
+}
+
+model TabelNominatif {
+  id                Int                @id @default(autoincrement())
+  namaSatker        String
+  kodeSatker        String
+  kodeKegiatan      String
+  rekeningBendahara String
+  nomorSP           String
+  tanggalSP         DateTime
+  tanggalNominatif  DateTime
+  namaPPK           String
+  nipPPK            String
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  peserta           PesertaNominatif[]
+
+  @@map("tabel_nominatif")
+}
+
+model PesertaNominatif {
+  id               Int            @id @default(autoincrement())
+  tabelNominatifId Int
+  nama             String
+  nip              String
+  jabatan          String
+  gol              String
+  kotaBerangkat    String
+  kotaTujuan       String
+  tanggalBerangkat DateTime
+  tanggalKembali   DateTime
+  lamaPerjalanan   Int
+  biayaTransport   Int
+  uangHarian       Int
+  biayaTaxi        Int
+  jumlah           Int
+  tabelNominatif   TabelNominatif @relation(fields: [tabelNominatifId], references: [id], onDelete: Cascade)
+
+  @@index([tabelNominatifId])
+  @@map("peserta_nominatif")
+}
+
+model Satker {
+  id                Int      @id @default(autoincrement())
+  namaSatker        String
+  kodeSatker        String
+  rekeningBendahara String
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@map("satker")
+}
+
+model PejabatBerwenang {
+  id        Int           @id @default(autoincrement())
+  nama      String
+  nip       String
+  status    StatusPejabat @unique
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@map("pejabat_berwenang")
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+enum StatusJaldis {
+  DALAM_KOTA
+  LUAR_KOTA
+}
+
+enum StatusPejabat {
+  PPK
+  BENDAHARA
+}

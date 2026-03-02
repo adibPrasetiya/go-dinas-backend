@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    @page {
+      size: 33.02cm 21.59cm;
+      margin: 1.9cm 1.5cm 1.9cm 2.1cm;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 9pt;
+      color: #000;
+    }
+
+    /* ── Halaman per hari ──────────────────────────── */
+    .page {
+      break-after: page;
+    }
+    .page:last-child {
+      break-after: auto;
+    }
+
+    /* ── Header ───────────────────────────────────── */
+    .header {
+      text-align: center;
+      margin-bottom: 10pt;
+    }
+    .header p {
+      font-size: 10pt;
+      font-weight: bold;
+      line-height: 1.5;
+    }
+
+    /* ── Tabel ────────────────────────────────────── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9pt;
+    }
+
+    th, td {
+      border: 0.5pt solid #000;
+      padding: 2.5pt 3.5pt;
+      vertical-align: middle;
+    }
+
+    thead th {
+      text-align: center;
+      font-weight: normal;
+      font-size: 9pt;
+    }
+
+    /* Lebar kolom */
+    .c-no    { width: 5%; }
+    .c-nama  { width: 25%; }
+    .c-hari  { width: 10%; }
+    .c-tgl   { width: 15%; }
+    .c-pnama { width: 15%; }
+    .c-pjbt  { width: 15%; }
+    .c-pttd  { width: 15%; }
+
+    /* Body alignment */
+    tbody .c-no   { text-align: center; vertical-align: middle; }
+    tbody .c-hari { text-align: center; vertical-align: middle; }
+    tbody .c-tgl  { text-align: center; vertical-align: middle; }
+    tbody .c-pnama, tbody .c-pjbt, tbody .c-pttd { vertical-align: top; }
+
+    /* Pisah padding antara baris nama dan NIP */
+    tbody .row-nama td { padding-bottom: 1pt; }
+    tbody .row-nip  td { padding-top: 1pt; padding-bottom: 6pt; }
+
+    .nip { font-size: 8.5pt; }
+  </style>
+</head>
+<body>
+
+  {{#each hariList}}
+  <div class="page">
+
+    <!-- Header -->
+    <div class="header">
+      <p>FORM BUKTI KEHADIRAN PELAKSANAAN PERJALANAN DINAS</p>
+      <p>{{namaKegiatanUpper}}</p>
+      <p>SESUAI SURAT PERINTAH NOMOR: {{nomorSP}} TANGGAL {{tanggalSP}}</p>
+    </div>
+
+    <!-- Tabel -->
+    <table>
+      <thead>
+        <!-- Baris 1: header utama -->
+        <tr>
+          <th class="c-no"   rowspan="2">No</th>
+          <th class="c-nama" rowspan="2">Nama Pelaksana SPD/NIP</th>
+          <th class="c-hari" rowspan="2">Hari</th>
+          <th class="c-tgl"  rowspan="2">Tanggal</th>
+          <th colspan="3">Pejabat/Petugas yang mengesahkan</th>
+        </tr>
+        <!-- Baris 2: sub-header pejabat -->
+        <tr>
+          <th class="c-pnama">Nama</th>
+          <th class="c-pjbt">Jabatan</th>
+          <th class="c-pttd">Tanda Tangan</th>
+        </tr>
+        <!-- Baris 3: nomor kolom -->
+        <tr>
+          <th>(1)</th>
+          <th>(2)</th>
+          <th>(3)</th>
+          <th>(4)</th>
+          <th>(5)</th>
+          <th>(6)</th>
+          <th>(7)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each peserta}}
+        <tr class="row-nama">
+          <td class="c-no"   rowspan="2">{{nomor}}</td>
+          <td class="c-nama">{{nama}}</td>
+          <td class="c-hari" rowspan="2">{{../hari}}</td>
+          <td class="c-tgl"  rowspan="2">{{../tanggal}}</td>
+          {{#if @first}}
+          <td class="c-pnama" rowspan="{{../pesertaRowspan}}"></td>
+          <td class="c-pjbt"  rowspan="{{../pesertaRowspan}}"></td>
+          <td class="c-pttd"  rowspan="{{../pesertaRowspan}}"></td>
+          {{/if}}
+        </tr>
+        <tr class="row-nip">
+          <td class="c-nama"><span class="nip">NIP. {{nip}}</span></td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+
+  </div>
+  {{/each}}
+
+</body>
+</html>

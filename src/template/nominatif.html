@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @page {
+        size: 33.02cm 21.59cm; /* landscape folio */
+        margin: 1.5cm 0.7cm 1.5cm 1.5cm;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 8pt;
+        color: #000;
+      }
+
+      /* ── Header Info ─────────────────────────────── */
+      .header-table {
+        border-collapse: collapse;
+        font-size: 8pt;
+        margin-bottom: 4pt;
+      }
+      .header-table td {
+        border: none;
+        padding: 1pt 0;
+        vertical-align: top;
+      }
+      .h-label {
+        white-space: nowrap;
+        padding-right: 4pt;
+      }
+      .h-colon {
+        padding-left: 20pt;
+        padding-right: 6pt;
+        white-space: nowrap;
+      }
+      .h-rekening {
+      }
+
+      /* ── Judul ───────────────────────────────────── */
+      .title-block {
+        text-align: center;
+        margin-bottom: 6pt;
+        margin-top: 4pt;
+      }
+      .title-block p {
+        font-size: 9pt;
+        font-weight: bold;
+        text-decoration: underline;
+      }
+
+      /* ── Table ───────────────────────────────────── */
+      table.main {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 7.5pt;
+      }
+      table.main th,
+      table.main td {
+        border: 0.5pt solid #000;
+        padding: 2pt 2.5pt;
+        vertical-align: middle;
+      }
+      table.main thead th {
+        text-align: center;
+        font-weight: bold;
+        background-color: #fff;
+      }
+      .row-num th {
+        font-weight: normal;
+        font-size: 7pt;
+        text-align: center;
+      }
+
+      /* Column widths — usable ≈ 30.62cm */
+      .c-no {
+        width: 3%;
+      }
+      .c-nama {
+        width: 22%;
+      }
+      .c-gol {
+        width: 3.5%;
+      }
+      .c-bkt {
+        width: 7.5%;
+      }
+      .c-tuj {
+        width: 7.5%;
+      }
+      .c-tglb {
+        width: 9%;
+      }
+      .c-tglk {
+        width: 9%;
+      }
+      .c-lama {
+        width: 7%;
+      }
+      .c-trp {
+        width: 8%;
+      }
+      .c-hari {
+        width: 7%;
+      }
+      .c-taxi {
+        width: 6%;
+      }
+      .c-jml {
+        width: 7.5%;
+      }
+
+      /* Body alignment */
+      tbody .c-no {
+        text-align: center;
+        vertical-align: top;
+      }
+      tbody .c-gol {
+        text-align: center;
+        vertical-align: top;
+      }
+      tbody .c-lama {
+        text-align: center;
+        vertical-align: top;
+      }
+      tbody .c-trp {
+        text-align: right;
+        vertical-align: top;
+      }
+      tbody .c-hari {
+        text-align: right;
+        vertical-align: top;
+      }
+      tbody .c-taxi {
+        text-align: right;
+        vertical-align: top;
+      }
+      tbody .c-jml {
+        text-align: right;
+        vertical-align: top;
+      }
+      tbody .c-nama {
+        vertical-align: top;
+      }
+      tbody .c-bkt {
+        vertical-align: top;
+        text-align: center;
+      }
+      tbody .c-tuj {
+        vertical-align: top;
+        text-align: center;
+      }
+      tbody .c-tglb {
+        vertical-align: top;
+        text-align: center;
+      }
+      tbody .c-tglk {
+        vertical-align: top;
+        text-align: center;
+      }
+
+      tbody tr.row-data td {
+        height: 34pt;
+        padding-top: 3pt;
+      }
+
+      .row-total td {
+        font-weight: bold;
+        padding: 2.5pt 2.5pt;
+        text-align: center;
+      }
+      .row-total .align-right {
+        text-align: right;
+      }
+
+      .row-terbilang td {
+        font-style: italic;
+        font-size: 7.5pt;
+        padding: 2pt 2.5pt;
+      }
+
+      /* ── Tanda Tangan ────────────────────────────── */
+      .ttd-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10pt;
+        font-size: 8pt;
+      }
+      .ttd-table td {
+        border: none;
+        padding: 0;
+      }
+      .ttd-right {
+        width: 35%;
+        text-align: center;
+        vertical-align: bottom;
+      }
+      .ttd-left {
+        width: 65%;
+      }
+      .ttd-space {
+        height: 40pt;
+      }
+      .ttd-nama {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ── Info Header ────────────────────────────── -->
+    <table class="header-table">
+      <tr>
+        <td class="h-label">Nama Satker</td>
+        <td class="h-colon">:</td>
+        <td class="h-value">{{namaSatker}}</td>
+      </tr>
+      <tr>
+        <td class="h-label">Kode Satker</td>
+        <td class="h-colon">:</td>
+        <td class="h-value">{{kodeSatker}}</td>
+      </tr>
+      <tr>
+        <td class="h-label">Kode Kegiatan</td>
+        <td class="h-colon">:</td>
+        <td class="h-value">{{kodeKegiatan}}</td>
+      </tr>
+      <tr>
+        <td class="h-label">Rekening Bendahara</td>
+        <td class="h-colon">:</td>
+        <td class="h-value h-rekening">{{rekeningBendahara}}</td>
+      </tr>
+      <tr>
+        <td class="h-label">SP Nomor</td>
+        <td class="h-colon">:</td>
+        <td class="h-value">
+          {{nomorSP}} &nbsp;&nbsp;&nbsp; tgl. &nbsp; {{tanggalSP}}
+        </td>
+      </tr>
+    </table>
+
+    <!-- ── Judul ──────────────────────────────────── -->
+    <div class="title-block">
+      <p>DAFTAR NOMINATIF PEMBAYARAN PERJALANAN DINAS</p>
+    </div>
+
+    <!-- ── Tabel ──────────────────────────────────── -->
+    <table class="main">
+      <thead>
+        <!-- Baris 1: Nama kolom -->
+        <tr>
+          <th rowspan="2" class="c-no">NO</th>
+          <th rowspan="2" class="c-nama">NAMA /NIP / NRP/ PANGKAT</th>
+          <th rowspan="2" class="c-gol">GOL</th>
+          <th rowspan="2" class="c-bkt">KOTA BERANGKAT</th>
+          <th rowspan="2" class="c-tuj">KOTA TUJUAN</th>
+          <th rowspan="2" class="c-tglb">TANGGAL BERANGKAT</th>
+          <th rowspan="2" class="c-tglk">TANGGAL&nbsp; KEMBALI</th>
+          <th rowspan="2" class="c-lama">LAMA PERJALANAN</th>
+          <th class="c-trp">BIAYA TRANSPORT</th>
+          <th class="c-hari">UANG HARIAN</th>
+          <th class="c-taxi">BIAYA TAXI</th>
+          <th class="c-jml">JUMLAH</th>
+        </tr>
+        <!-- Baris 2: Sub-label (Rp.) -->
+        <tr>
+          <th class="c-trp">(Rp.)</th>
+          <th class="c-hari">(Rp.)</th>
+          <th class="c-taxi">(Rp.)</th>
+          <th class="c-jml">(Rp.)</th>
+        </tr>
+        <!-- Baris 3: Nomor kolom -->
+        <tr class="row-num">
+          <th class="c-no">1</th>
+          <th class="c-nama">2</th>
+          <th class="c-gol">3</th>
+          <th class="c-bkt">4</th>
+          <th class="c-tuj">5</th>
+          <th class="c-tglb">6</th>
+          <th class="c-tglk">7</th>
+          <th class="c-lama">8</th>
+          <th class="c-trp">9</th>
+          <th class="c-hari">10</th>
+          <th class="c-taxi">12</th>
+          <th class="c-jml">14</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each peserta}}
+        <tr class="row-data">
+          <td class="c-no">{{nomor}}</td>
+          <td class="c-nama">{{nama}}<br />{{nip}}<br />{{jabatan}}</td>
+          <td class="c-gol">{{gol}}</td>
+          <td class="c-bkt">{{kotaBerangkat}}</td>
+          <td class="c-tuj">{{kotaTujuan}}</td>
+          <td class="c-tglb">{{tanggalBerangkat}}</td>
+          <td class="c-tglk">{{tanggalKembali}}</td>
+          <td class="c-lama">{{lamaPerjalanan}}</td>
+          <td class="c-trp">{{biayaTransport}}</td>
+          <td class="c-hari">{{uangHarian}}</td>
+          <td class="c-taxi">{{biayaTaxi}}</td>
+          <td class="c-jml">{{jumlah}}</td>
+        </tr>
+        {{/each}}
+        <tr class="row-total">
+          <td colspan="8">JUMLAH TOTAL</td>
+          <td class="align-right">{{totalBiayaTransport}}</td>
+          <td class="align-right">{{totalUangHarian}}</td>
+          <td class="align-right">{{totalBiayaTaxi}}</td>
+          <td class="align-right">{{totalJumlah}}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ── Tanda Tangan ───────────────────────────── -->
+    <table class="ttd-table">
+      <tr>
+        <td class="ttd-left"></td>
+        <td class="ttd-right" style="line-height: 1.6">
+          Jakarta, {{tanggalNominatif}}<br />
+          a.n. Kuasa Pengguna Anggaran<br />
+          Pejabat Pembuat Komitmen<br />
+          Badan Siber dan Sandi Negara
+        </td>
+      </tr>
+      <tr>
+        <td class="ttd-left ttd-space"></td>
+        <td class="ttd-right ttd-space"></td>
+      </tr>
+      <tr>
+        <td class="ttd-left"></td>
+        <td class="ttd-right ttd-nama">{{namaPPK}}</td>
+      </tr>
+      <tr>
+        <td class="ttd-left"></td>
+        <td class="ttd-right">NIP. {{nipPPK}}</td>
+      </tr>
+    </table>
+  </body>
+</html>

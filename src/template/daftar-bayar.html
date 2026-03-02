@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    @page {
+      size: 33.02cm 21.59cm;                  /* landscape folio */
+      margin: 1.9cm 0.6cm 1.9cm 2.1cm;        /* top right bottom left */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 9pt;
+      color: #000;
+    }
+
+    /* ── Header ─────────────────────────────────── */
+    .header {
+      text-align: center;
+      margin-bottom: 8pt;
+    }
+    .header p {
+      font-size: 10pt;
+      font-weight: bold;
+      line-height: 1.5;
+    }
+
+    /* ── Table ──────────────────────────────────── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9pt;
+    }
+
+    th, td {
+      border: 0.5pt solid #000;
+      padding: 2.5pt 3.5pt;
+      vertical-align: top;
+    }
+
+    thead th {
+      text-align: center;
+      font-weight: normal;
+      vertical-align: middle;
+      font-size: 9pt;
+    }
+
+    /* Column widths — landscape 30.32cm usable */
+    .c-no   { width: 3%; }
+    .c-nama { width: 12%; }
+    .c-nip  { width: 13%; }
+    .c-pkt  { width: 10%; }
+    .c-jbt  { width: 21%; }
+    .c-hari { width: 7%; }
+    .c-tph  { width: 9%; }
+    .c-td   { width: 9%; }
+    .c-ttd  { width: 16%; }
+
+    /* Header: selalu center */
+    thead th { text-align: center; }
+
+    /* Body: alignment per kolom */
+    tbody .c-no   { text-align: center; }
+    tbody .c-hari { text-align: center; }
+    tbody .c-tph  { text-align: right; }
+    tbody .c-td   { text-align: right; }
+
+    /* Peserta row — ruang untuk tanda tangan */
+    tbody .row-peserta td {
+      height: 50pt;
+    }
+
+    /* Jumlah row */
+    .row-jumlah td {
+      padding-top: 3pt;
+      padding-bottom: 3pt;
+    }
+
+    /* ── Signature section ──────────────────────── */
+    .ttd-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16pt;
+      font-size: 9pt;
+    }
+
+    .ttd-table td {
+      border: none;
+      padding: 0 4pt;
+      text-align: center;
+      width: 33.33%;
+      line-height: 1.5;
+    }
+
+    .ttd-label {
+      vertical-align: bottom;
+      padding-bottom: 0;
+    }
+
+    .ttd-space-cell {
+      height: 48pt;
+    }
+
+    .ttd-nama {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Header ──────────────────────────────────── -->
+  <div class="header">
+    <p>DAFTAR PEMBIAYAAN TRANSPORTASI</p>
+    <p>{{namaKegiatanUpper}}</p>
+    <p>PADA TANGGAL {{tanggalPelaksanaanUpper}} DI {{tempatPelaksanaanUpper}}</p>
+    <p>SESUAI SURAT PERINTAH KEPALA BADAN SIBER DAN SANDI NEGARA NOMOR : {{nomorSP}}</p>
+  </div>
+
+  <!-- ── Table ───────────────────────────────────── -->
+  <table>
+    <thead>
+      <tr>
+        <th class="c-no">NO</th>
+        <th class="c-nama">NAMA</th>
+        <th class="c-nip">NIP</th>
+        <th class="c-pkt">PANGKAT/GOL.<br>RUANG</th>
+        <th class="c-jbt">JABATAN</th>
+        <th class="c-hari">JUMLAH<br>HARI</th>
+        <th class="c-tph">JUMLAH<br>TRANSPORT<br>PER HARI</th>
+        <th class="c-td">TRANSPORT<br>YANG<br>DITERIMA</th>
+        <th class="c-ttd">TANDA<br>TANGAN</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each peserta}}
+      <tr class="row-peserta">
+        <td class="c-no">{{nomor}}</td>
+        <td class="c-nama">{{nama}}</td>
+        <td class="c-nip">{{nip}}</td>
+        <td class="c-pkt">{{pangkat}}</td>
+        <td class="c-jbt">{{jabatan}} pada {{unitKerja}}</td>
+        <td class="c-hari">{{jumlahHari}} hari</td>
+        <td class="c-tph">{{transportPerHari}}</td>
+        <td class="c-td">{{transportDiterima}}</td>
+        <td class="c-ttd"></td>
+      </tr>
+      {{/each}}
+      <tr class="row-jumlah">
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>Jumlah</td>
+        <td colspan="4">{{jumlahTotal}} ({{jumlahTotalTerbilang}})</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ── Tanda Tangan ─────────────────────────────── -->
+  <table class="ttd-table">
+    <!-- Baris label: vertical-align bottom agar "Pejabat Pembuat Komitmen" & "Bendaharawan"
+         sejajar dengan "Pembuat Daftar," meski kolom kanan punya 2 baris teks -->
+    <tr>
+      <td class="ttd-label">Pejabat Pembuat Komitmen,</td>
+      <td class="ttd-label">Bendaharawan,</td>
+      <td class="ttd-label">Jakarta, {{tanggalDaftarBayar}}<br>Pembuat Daftar,</td>
+    </tr>
+    <!-- Baris ruang tanda tangan -->
+    <tr>
+      <td class="ttd-space-cell"></td>
+      <td class="ttd-space-cell"></td>
+      <td class="ttd-space-cell"></td>
+    </tr>
+    <!-- Baris nama -->
+    <tr>
+      <td class="ttd-nama">{{namaPPK}}</td>
+      <td class="ttd-nama">{{namaBendahara}}</td>
+      <td class="ttd-nama">{{namaPembuat}}</td>
+    </tr>
+    <!-- Baris NIP -->
+    <tr>
+      <td>NIP. {{nipPPK}}</td>
+      <td>NIP. {{nipBendahara}}</td>
+      <td>NIP. {{nipPembuat}}</td>
+    </tr>
+  </table>
+
+</body>
+</html>
